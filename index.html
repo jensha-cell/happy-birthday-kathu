@@ -1,0 +1,174 @@
+		<!DOCTYPE html>
+		<html lang="en">
+		<head>
+		  <meta charset="UTF-8" />
+		  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		  <title>Happy Birthday Kathu</title>
+		  <style>
+		    :root { --bg: #fdf6f0; --card: #ffffff; --accent: #c96f53; --coffee: #4a2c2a; --soft: #f3e5dc; }
+		    * { box-sizing: border-box; margin: 0; padding: 0; }
+		    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: linear-gradient(180deg, #fdf6f0 0%, #f5e6dc 100%); color: var(--coffee); min-height: 100vh; display: flex; justify-content: center; padding: 20px 16px 48px; }
+		    .wrap { width: 100%; max-width: 440px; }
+		    .card { background: var(--card); border-radius: 24px; padding: 28px 22px; box-shadow: 0 12px 32px rgba(74, 44, 42, 0.1); text-align: center; }
+		    .hidden { display: none; }
+		    h1 { font-size: 1.65rem; margin-bottom: 6px; }
+		    .sub { font-size: 0.96rem; opacity: 0.82; margin-bottom: 18px; line-height: 1.45; }
+		    .cake-btn { background: var(--soft); border: 2px dashed #d7b29d; border-radius: 20px; padding: 18px 26px; cursor: pointer; display: inline-block; margin: 6px 0 10px; }
+		    .candles { font-size: 1.5rem; letter-spacing: 6px; min-height: 28px; }
+		    .cake { font-size: 4.2rem; line-height: 1.05; }
+		    .hint { font-size: 0.85rem; color: var(--accent); margin-bottom: 18px; }
+		    .question { font-weight: 600; font-size: 1.05rem; margin-bottom: 14px; }
+		    .btn-row { display: flex; gap: 12px; justify-content: center; }
+		    button.choice { border: none; border-radius: 999px; padding: 12px 26px; font-size: 1rem; font-weight: 600; cursor: pointer; }
+		    .yes-btn { background: var(--coffee); color: #fff; }
+		    .no-btn { background: var(--soft); color: var(--coffee); }
+		    .sad-box { margin-top: 16px; background: #fff4ef; border-radius: 16px; padding: 12px 14px; font-size: 0.95rem; }
+		    .sad-emoji { font-size: 2rem; display: block; margin-bottom: 4px; }
+		    .rule-badge { display: inline-block; background: var(--soft); color: var(--accent); font-size: 0.78rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 5px 12px; border-radius: 999px; margin-bottom: 12px; }
+		    .play-rule-btn { width: 100%; border: none; border-radius: 16px; padding: 15px 18px; background: var(--coffee); color: #fff; font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 8px; }
+		    .section-title { font-size: 1.25rem; margin: 8px 0 14px; text-align: left; }
+		    .memory { background: #fffaf6; border: 1px solid #eedad0; border-radius: 16px; padding: 10px 10px 14px; margin-bottom: 14px; text-align: left; }
+		    .memory img, .memory video { width: 100%; border-radius: 12px; display: block; margin-bottom: 8px; }
+		    .memory p { font-size: 0.92rem; line-height: 1.4; padding: 0 4px; }
+		    .letter { background: #fffaf6; border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px 16px; text-align: left; line-height: 1.65; font-size: 0.96rem; white-space: pre-line; margin-top: 10px; }
+		  </style>
+		</head>
+		<body>
+		  <audio id="bgSong" src="Kadumkappi.mp3" loop preload="auto"></audio>
+		  <main class="wrap">
+		    <section id="screen1" class="card">
+		      <h1>Happy Birthday, Karthika Jayan!</h1>
+		      <p class="sub">Happy birthday, Kathu — from miles away.</p>
+		      <div class="cake-btn" id="cakeBtn" role="button" tabindex="0">
+		        <div class="candles" id="candles">🕯️ 🕯️ 🕯️</div>
+		        <div class="cake">🎂</div>
+		      </div>
+		      <p class="hint" id="cakeHint">Tap the cake to blow out the candles</p>
+		      <p class="question">Ready to open your birthday surprise?</p>
+		      <div class="btn-row">
+		        <button class="choice yes-btn" id="yesBtn">Yes</button>
+		        <button class="choice no-btn" id="noBtn">No</button>
+		      </div>
+		      <div id="sadBox" class="sad-box hidden">
+		        <span class="sad-emoji" id="sadEmoji">🥺</span>
+		        <span id="sadText">Please select once more!</span>
+		      </div>
+		    </section>
+		    <section id="screen2" class="card hidden">
+		      <span class="rule-badge">Rule</span>
+		      <h1>If you want to continue...</h1>
+		      <p class="sub">Play the song first. Turn your volume up a bit.</p>
+		      <button class="play-rule-btn" id="unlockSongBtn">To play the song, click here</button>
+		    </section>
+		    <section id="screen3" class="card hidden">
+		      <h2 class="section-title">Our Memories</h2>
+		      <div class="memory">
+		        <img src="memory1.jpg" alt="Memory 1" />
+		        <p>Still my favourite memory with you — zero filter, pure chaos and nonstop laughing.</p>
+		      </div>
+		      <div class="memory">
+		        <video src="Memory%202.mp4" autoplay loop muted playsinline></video>
+		        <p>Distance changed the map, never how close you are to me.</p>
+		      </div>
+		      <div class="memory">
+		        <img src="Memory3.jpg" alt="Memory 3" />
+		        <p>The kind of chaos only 8th standard best friends understand.</p>
+		      </div>
+		      <div class="memory">
+		        <img src="Memory%204.jpg" alt="Memory 4" />
+		        <p>Saving a hundred more moments like this for the next time we meet.</p>
+		      </div>
+		      <h2 class="section-title">For Kathu</h2>
+		      <div class="letter">To my Kathuuu, my favourite human! ❤️
+		
+		HAPPIEST BIRTHDAY KATHUUUU!! 😭🎂❤️
+		
+		First of all, congratulations on tolerating me for this long. Seriously, ninakk oru award thanne tharanam. 😂 Enne sahikkunnath athra easy alla ketto!
+		
+		Okay, jokes apart… where do I even start?
+		
+		Sometimes I think about how we met in 8th standard and how unexpectedly you became such a huge part of my life. Ann nammal randuperum arinjirunno, ee friendship ithrem memories undakkumenn? Probably illa.
+		
+		8th, 9th, 10th… three whole years! Ore school, ore class, ore memories. And now look at us — different schools, different routines, different people. Life really changed a lot, alle?
+		
+		Still, some memories are just impossible to forget.
+		
+		AND OUR TOILET TRIPS…!! 😭😂
+		
+		EVERY. SINGLE. PERIOD-um toiletil pokanam! Teacher class edukkunna time aanenkilum, important portion padippikkunna time aanenkilum namukk toiletil pokanam. Oru divasam ethra pravashyam poyittundenn polum ariyilla. 😂 Valli pidikkan vendi mathram excuses kandupidichirunna aa days! Sometimes I genuinely wonder whether we actually studied at school or just went on toilet adventures. 💀😂
+		
+		Pinne nee ennod eppolum blah blah blahhh aayirunnengilum, sherikkum njan ath valare miss cheyyunnund. 💋😂 Ninakk ormayundo aa Hindi teacher paranjath — "ahha adayum chakkarayum vanno" 😂
+		
+		And Kathu, do you remember that day at the dental hospital?
+		
+		Nammal randuperum ottum expect cheyyathe avide vech kandappol… that moment! Ninne kandappol enikk undaya surprise pole thanne, ninte kann niranjathum njan kandirunnu. Aa moment enikk ippozhum marakkan pattiyittilla.
+		
+		Maybe athoru small moment aayirikkam for someone else. But for me, ath valare special aayirunnu. Because athil ninn enikk manassilayi — nammal daily kaanathirunnalum, ore school-il illenkilum, our friendship still means everything. 🤌🥹
+		
+		I think that's one of the things I love most about us. We don't have to meet every day to know we still matter to each other. 💋
+		
+		I miss our school days, Kathu. Not just the big memories, but the smallest ones too — the random talks, the stupid jokes, laughing for no reason, the little fights, the silly complaints… EVERYTHING.
+		
+		Sometimes I wish we could go back just for one more day. Oru normal school day mathi. Nammal randuperum koode irikkunna, period kazhiyumbol toiletil pokan plan cheyyunna, chumma chirichond irikkunna aa days. Ninte koode irunn chirich chirich vayar polum vedanayedukkum.
+		
+		Do you remember the song you used to sing for me? I think you don't… but I do. "Aradhike"… 💋
+		
+		I know we can't go back, and that's okay — because I'm just happy I got to live those days with YOU.
+		
+		Kathu, I may not tell you this often, but you genuinely mean a lot to me. Thank you for being one of the most beautiful parts of my school life, and for every memory that still makes me smile even when you're not around.
+		
+		I hope this new year brings everything your heart wishes for — endless reasons to smile, people who truly care about you, and the courage to chase every dream you have. 🫶
+		
+		And one thing… no matter how much life changes, please don't let this friendship become just a school memory. I don't want us to turn into two people who once knew everything about each other and eventually have nothing to talk about.
+		
+		I want more memories with you. More random conversations, more stupid jokes, and more toilet trips if possible. 😭😂
+		
+		One day, I want us to sit together, look back at everything, and laugh about how we were in 8th standard — still just as crazy, just a little older.
+		
+		And if someday you ever wonder whether you were an important part of someone's life, come back and read this letter. Because you were. You ARE.
+		
+		Three years in the same school gave me memories I'll carry for a lifetime, and different schools will never change how grateful I am that I met you. 🌝
+		
+		I don't know how many birthdays we'll celebrate together or where life will take us, but I genuinely hope I get to see you grow, achieve your dreams, and become the person you've always wanted to be.
+		
+		Happy Birthday, my Kathu. ❤️
+		
+		I miss you. I miss us. And I'll always be grateful for our little story that started in 8th standard.
+		
+		With lots of love and laughs,
+		Your favourite listener 😂❤️
+		JP</div>
+		    </section>
+		  </main>
+		  <script>
+		    const s1 = document.getElementById("screen1");
+		    const s2 = document.getElementById("screen2");
+		    const s3 = document.getElementById("screen3");
+		    const song = document.getElementById("bgSong");
+		    const sadLines = [
+		      ["🥺", "Aww no! Please select once more!"],
+		      ["😢", "Kathu, don't break my heart — pick again!"],
+		      ["😭", "Nice try, the No button won't save you. Tap Yes!"]
+		    ];
+		    let n = 0;
+		    document.getElementById("cakeBtn").onclick = () => {
+		      document.getElementById("candles").textContent = "💨 ✨ 💨";
+		      document.getElementById("cakeHint").textContent = "Make a wish, Kathu!";
+		};
+		document.getElementById("noBtn").onclick = () => {
+		const pair = sadLines[n % sadLines.length];
+		n++;
+		document.getElementById("sadEmoji").textContent = pair[0];
+		document.getElementById("sadText").textContent = pair[1];
+		document.getElementById("sadBox").classList.remove("hidden");
+		};
+		document.getElementById("yesBtn").onclick = () => {
+		s1.classList.add("hidden");
+		s2.classList.remove("hidden");
+		};
+		document.getElementById("unlockSongBtn").onclick = () => {
+		song.play().catch(() => {});
+		s2.classList.add("hidden");
+		s3.classList.remove("hidden");
+		};
+		
